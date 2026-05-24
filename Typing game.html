@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Fast Typer</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Share+Tech+Mono&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="ft-wrap">
+  <div class="ft-header">
+    <div class="ft-logo">Fast <span>Typer</span></div>
+  </div>
+
+  <div class="ft-stats">
+    <div class="ft-stat">
+      <div class="ft-stat-label">Score</div>
+      <div class="ft-stat-value" id="score">0</div>
+    </div>
+    <div class="ft-stat">
+      <div class="ft-stat-label">Time</div>
+      <div class="ft-stat-value" id="timer">60</div>
+    </div>
+    <div class="ft-stat">
+      <div class="ft-stat-label">Words</div>
+      <div class="ft-stat-value" id="wcount">0</div>
+    </div>
+  </div>
+
+  <div class="ft-game-area" id="gameArea">
+    <div class="ft-word-display" id="wordDisplay">------</div>
+    <div class="ft-progress-bar-wrap">
+      <div class="ft-progress-bar" id="progressBar"></div>
+    </div>
+    <div class="ft-input-row">
+      <input
+        class="ft-input"
+        id="typingInput"
+        type="text"
+        placeholder="start typing..."
+        autocomplete="off"
+        autocorrect="off"
+        autocapitalize="off"
+        spellcheck="false"
+        maxlength="6"
+        disabled
+      />
+      <button class="ft-btn" id="mainBtn">START</button>
+    </div>
+
+    <div class="ft-overlay" id="overlay">
+      <div class="ft-overlay-title" id="overlayTitle">Ready?</div>
+      <div class="ft-overlay-score" id="overlayScore" style="display:none"></div>
+      <div class="ft-overlay-sub" id="overlaySub">Type the words as fast as you can</div>
+      <button class="ft-btn" id="overlayBtn">▶ Play</button>
+    </div>
+  </div>
+
+  <div class="ft-word-history" id="wordHistory"></div>
+  <div class="ft-tip" id="tipText">One mistake resets the word</div>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>

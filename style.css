@@ -1,0 +1,559 @@
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    background: #06090f;
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    overflow-x: hidden;
+
+    font-family: 'Share Tech Mono', monospace;
+}
+
+/* MAIN WRAPPER */
+
+.ft-wrap {
+    background: #0a0e1a;
+
+    width: 100%;
+    max-width: 580px;
+
+    min-height: 560px;
+
+    border-radius: 20px;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+
+    padding: 32px 24px 28px;
+
+    position: relative;
+    overflow: hidden;
+
+    border: 1px solid #1a2a2a;
+
+    box-shadow:
+        0 0 60px #00e5c810,
+        0 0 120px #00ff8808;
+}
+
+/* TOP BORDER ANIMATION */
+
+.ft-wrap::before {
+    content: '';
+    position: absolute;
+
+    top: 0;
+    left: 0;
+    right: 0;
+
+    height: 3px;
+
+    background:
+        linear-gradient(90deg,
+            #00e5c8,
+            #00ff88,
+            #00e5c8);
+
+    background-size: 200% 100%;
+
+    animation: shimmer 2s linear infinite;
+}
+
+@keyframes shimmer {
+    0% {
+        background-position: 200% 0;
+    }
+
+    100% {
+        background-position: -200% 0;
+    }
+}
+
+/* HEADER */
+
+.ft-header {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    margin-bottom: 28px;
+}
+
+.ft-logo {
+    font-family: 'Orbitron', sans-serif;
+
+    font-size: 24px;
+    font-weight: 900;
+
+    color: #00e5c8;
+
+    letter-spacing: 3px;
+
+    text-transform: uppercase;
+}
+
+.ft-logo span {
+    color: #00ff88;
+}
+
+/* STATS */
+
+.ft-stats {
+    width: 100%;
+
+    display: grid;
+
+    grid-template-columns:
+        repeat(3, 1fr);
+
+    gap: 14px;
+
+    margin-bottom: 22px;
+}
+
+.ft-stat {
+    background: #111827;
+
+    border: 1px solid #1e3a3a;
+
+    border-radius: 12px;
+
+    padding: 14px 10px;
+
+    text-align: center;
+}
+
+.ft-stat-label {
+    font-size: 10px;
+
+    color: #3a6a5a;
+
+    text-transform: uppercase;
+
+    letter-spacing: 1.5px;
+
+    margin-bottom: 6px;
+}
+
+.ft-stat-value {
+    font-family: 'Orbitron', sans-serif;
+
+    font-size: 26px;
+    font-weight: 700;
+
+    color: #00e5c8;
+}
+
+/* GAME AREA */
+
+.ft-game-area {
+    background: #0d1424;
+
+    border: 1px solid #1e3a3a;
+
+    border-radius: 16px;
+
+    width: 100%;
+
+    padding: 32px 26px 24px;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+
+    gap: 22px;
+
+    min-height: 220px;
+
+    position: relative;
+}
+
+/* WORD DISPLAY */
+
+.ft-word-display {
+    font-family: 'Orbitron', sans-serif;
+
+    font-size: 40px;
+    font-weight: 700;
+
+    letter-spacing: 10px;
+
+    text-align: center;
+
+    min-height: 56px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    flex-wrap: wrap;
+
+    word-break: break-word;
+}
+
+.ft-char {
+    display: inline-block;
+    transition: 0.08s;
+}
+
+.ft-char.correct {
+    color: #00ff88;
+    text-shadow: 0 0 10px #00ff8855;
+}
+
+.ft-char.wrong {
+    color: #ff4d6d;
+    text-shadow: 0 0 10px #ff4d6d55;
+}
+
+.ft-char.pending {
+    color: #ffffff;
+}
+
+/* PROGRESS */
+
+.ft-progress-bar-wrap {
+    width: 100%;
+
+    height: 4px;
+
+    background: #1a2e2e;
+
+    border-radius: 4px;
+
+    overflow: hidden;
+}
+
+.ft-progress-bar {
+    height: 100%;
+
+    width: 0%;
+
+    border-radius: 4px;
+
+    background:
+        linear-gradient(90deg,
+            #00e5c8,
+            #00ff88);
+
+    transition: width 0.08s;
+}
+
+/* INPUT */
+
+.ft-input-row {
+    width: 100%;
+
+    display: flex;
+
+    gap: 10px;
+
+    align-items: center;
+}
+
+.ft-input {
+    flex: 1;
+
+    background: #060b14;
+
+    border: 1.5px solid #1e3a3a;
+
+    border-radius: 10px;
+
+    color: #00e5c8;
+
+    font-family: 'Share Tech Mono', monospace;
+
+    font-size: 22px;
+
+    padding: 14px 16px;
+
+    outline: none;
+
+    letter-spacing: 4px;
+
+    caret-color: #00e5c8;
+
+    transition: 0.15s;
+
+    width: 100%;
+}
+
+.ft-input:focus {
+    border-color: #00e5c8;
+
+    box-shadow: 0 0 0 2px #00e5c825;
+}
+
+/* BUTTON */
+
+.ft-btn {
+    background: #00e5c8;
+
+    border: none;
+
+    border-radius: 10px;
+
+    color: #0a0e1a;
+
+    font-family: 'Orbitron', sans-serif;
+
+    font-size: 13px;
+    font-weight: 700;
+
+    padding: 14px 22px;
+
+    cursor: pointer;
+
+    letter-spacing: 1px;
+
+    transition: 0.15s;
+
+    white-space: nowrap;
+}
+
+.ft-btn:hover {
+    background: #00ff88;
+}
+
+.ft-btn:active {
+    transform: scale(0.96);
+}
+
+/* OVERLAY */
+
+.ft-overlay {
+    position: absolute;
+
+    inset: 0;
+
+    background: rgba(13, 20, 36, 0.92);
+
+    backdrop-filter: blur(6px);
+
+    border-radius: 16px;
+
+    display: flex;
+    flex-direction: column;
+
+    align-items: center;
+    justify-content: center;
+
+    gap: 16px;
+
+    z-index: 10;
+}
+
+.ft-overlay-title {
+    font-family: 'Orbitron', sans-serif;
+
+    font-size: 22px;
+    font-weight: 700;
+
+    color: #00e5c8;
+
+    letter-spacing: 4px;
+
+    text-transform: uppercase;
+
+    text-align: center;
+}
+
+.ft-overlay-score {
+    font-family: 'Orbitron', sans-serif;
+
+    font-size: 52px;
+    font-weight: 900;
+
+    color: #00ff88;
+}
+
+.ft-overlay-sub {
+    font-size: 12px;
+
+    color: #3a6a5a;
+
+    letter-spacing: 2px;
+
+    text-transform: uppercase;
+
+    text-align: center;
+
+    max-width: 280px;
+
+    line-height: 1.6;
+}
+
+/* HISTORY */
+
+.ft-word-history {
+    width: 100%;
+
+    display: flex;
+    flex-wrap: wrap;
+
+    gap: 7px;
+
+    justify-content: center;
+
+    margin-top: 14px;
+}
+
+.ft-tag {
+    background: #111827;
+
+    border: 1px solid #00ff8830;
+
+    color: #00ff88;
+
+    font-size: 11px;
+
+    padding: 5px 12px;
+
+    border-radius: 20px;
+
+    letter-spacing: 1px;
+}
+
+/* TIP */
+
+.ft-tip {
+    font-size: 11px;
+
+    color: #243a3a;
+
+    letter-spacing: 1px;
+
+    text-transform: uppercase;
+
+    margin-top: 10px;
+
+    text-align: center;
+}
+
+/* =========================================
+   RESPONSIVE DESIGN
+========================================= */
+
+/* TABLET */
+
+@media(max-width:768px) {
+
+    body {
+        padding: 16px;
+    }
+
+    .ft-wrap {
+        max-width: 100%;
+        min-height: auto;
+
+        padding: 24px 18px;
+    }
+
+    .ft-word-display {
+        font-size: 30px;
+        letter-spacing: 6px;
+    }
+
+    .ft-input {
+        font-size: 18px;
+        letter-spacing: 3px;
+    }
+
+    .ft-stat-value {
+        font-size: 22px;
+    }
+
+    .ft-overlay-score {
+        font-size: 42px;
+    }
+}
+
+/* MOBILE */
+
+@media(max-width:520px) {
+
+    .ft-wrap {
+        border-radius: 16px;
+        padding: 20px 14px;
+    }
+
+    .ft-stats {
+        grid-template-columns: 1fr;
+    }
+
+    .ft-game-area {
+        padding: 22px 16px 20px;
+    }
+
+    .ft-word-display {
+        font-size: 22px;
+
+        letter-spacing: 4px;
+
+        min-height: 48px;
+    }
+
+    .ft-input-row {
+        flex-direction: column;
+    }
+
+    .ft-input {
+        width: 100%;
+
+        font-size: 16px;
+
+        letter-spacing: 2px;
+
+        padding: 12px;
+    }
+
+    .ft-btn {
+        width: 100%;
+    }
+
+    .ft-logo {
+        font-size: 18px;
+        text-align: center;
+    }
+
+    .ft-overlay-title {
+        font-size: 18px;
+    }
+
+    .ft-overlay-score {
+        font-size: 36px;
+    }
+
+    .ft-overlay-sub {
+        font-size: 10px;
+    }
+}
+
+/* SMALL DEVICES */
+
+@media(max-width:360px) {
+
+    .ft-word-display {
+        font-size: 18px;
+        letter-spacing: 2px;
+    }
+
+    .ft-input {
+        font-size: 14px;
+    }
+
+    .ft-stat-value {
+        font-size: 18px;
+    }
+}
